@@ -12,6 +12,9 @@ if (process.env.NODE_ENV !== "production") {
 import ethAccount from "./routes/ethAccount";
 import agentAccount from "./routes/agentAccount";
 import transaction from "./routes/transaction";
+import campaigns from "./routes/campaigns";
+import exchanges from "./routes/exchanges";
+import recording from "./routes/recording";
 
 const app = new Hono();
 
@@ -19,16 +22,31 @@ const app = new Hono();
 app.use(cors());
 
 // Health check
-app.get("/", (c) => c.json({ message: "App is running" }));
+app.get("/", (c) => c.json({ 
+  message: "HUFI Recording Oracle is running",
+  version: "1.0.0",
+  endpoints: {
+    campaigns: "/api/campaigns",
+    exchanges: "/api/exchanges",
+    recording: "/api/recording",
+    agent: "/api/agent-account",
+    ethereum: "/api/eth-account"
+  }
+}));
 
-// Routes
+// Original routes
 app.route("/api/eth-account", ethAccount);
 app.route("/api/agent-account", agentAccount);
 app.route("/api/transaction", transaction);
 
+// HUFI Recording Oracle routes
+app.route("/api/campaigns", campaigns);
+app.route("/api/exchanges", exchanges);
+app.route("/api/recording", recording);
+
 // Start the server
 const port = Number(process.env.PORT || "3000");
 
-console.log(`App is running on port ${port}`);
+console.log(`HUFI Recording Oracle running on port ${port}`);
 
 serve({ fetch: app.fetch, port });

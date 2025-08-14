@@ -1,5 +1,5 @@
 {
-  "name": "my-shade-agent-app",
+  "name": "hufi-recording-oracle-near",
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",
@@ -7,22 +7,29 @@
     "dev": "tsx src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "docker:build": "sudo docker build --platform linux/amd64 -t pivortex/my-app:latest .",
-    "docker:build:no-cache": "sudo docker build --no-cache --platform linux/amd64 -t pivortex/my-app:latest .",
-    "docker:push": "sudo docker push pivortex/my-app",
+    "docker:build": "sudo docker build --platform linux/amd64 -t hufi-oracle/recording:latest .",
+    "docker:build:no-cache": "sudo docker build --no-cache --platform linux/amd64 -t hufi-oracle/recording:latest .",
+    "docker:push": "sudo docker push hufi-oracle/recording",
     "docker:prune": "sudo docker system prune",
-    "phala:deploy": "phala cvms create --name my-app --vcpu 1 --compose ./docker-compose.yaml --env-file ./.env.development.local"
+    "phala:deploy": "phala cvms create --name hufi-recording-oracle --vcpu 2 --compose ./docker-compose.yaml --env-file ./.env.development.local"
   },
   "dependencies": {
     "@hono/node-server": "^1.15.0",
+    "@human-protocol/sdk": "^4.2.0",
     "@neardefi/shade-agent-js": "^1.0.0",
+    "ccxt": "^4.4.88",
     "chainsig.js": "^1.1.9",
     "cors": "^2.8.5",
+    "dayjs": "^1.11.13",
     "dotenv": "^16.5.0",
     "ethers": "^6.11.1",
-    "hono": "^4.8.4"
+    "hono": "^4.8.4",
+    "joi": "^17.13.3",
+    "lodash": "^4.17.21",
+    "lru-cache": "^11.1.0"
   },
   "devDependencies": {
+    "@types/lodash": "^4",
     "@types/node": "^20.0.0",
     "tsx": "^4.0.0",
     "typescript": "^5.0.0"
